@@ -1,0 +1,26 @@
+package rw.ac.auca.ihuze.config;
+
+import org.springframework.context.annotation.Configuration;
+import org.springframework.web.servlet.config.annotation.CorsRegistry;
+import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
+
+@Configuration
+public class CorsConfig implements WebMvcConfigurer {
+    
+    @Override
+    public void addCorsMappings(CorsRegistry registry) {
+        registry.addMapping("/api/**")
+                .allowedOrigins(
+                    "http://localhost:3000",      // React default
+                    "http://localhost:5173",      // Vite default
+                    "http://localhost:4200",      // Angular default
+                    "http://localhost:8081",      // Alternative port
+                    "https://ihuze-mentorship.netlify.app",  // Production frontend
+                    "*"                            // Allow all origins (remove in production)
+                )
+                .allowedMethods("GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS")
+                .allowedHeaders("*")
+                .allowCredentials(false)
+                .maxAge(3600);
+    }
+}
